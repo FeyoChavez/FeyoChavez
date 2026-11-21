@@ -1,4 +1,4 @@
-# Hi! I'm Juan Alfredo Chavez Hidalgo 👋
+# Hi! I'm Alfredo Chavez👋
 
 I am a **Computer Systems Engineer** focusing on **Full Stack Development**. I am passionate about building modern web applications, scalable architectures, and automated solutions that solve real-world business problems.
 
