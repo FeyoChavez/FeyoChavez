@@ -135,24 +135,21 @@ def icon(name, x, y, size, fill):
     return f'<path fill="{fill}" transform="translate({x:g} {y:g}) scale({size / 24:.4g})" d="{icons[name]}"/>'
 
 
-def save(name, w, h, content, css="", still=True):
+def save(name, w, h, content, css=""):
     """Writes the SVG. Animated ones get a "-still" twin, which the README serves
-    to people who ask their system for less motion.
-
-    GitHub rewrites every <source> condition that mentions the color scheme, so a
-    themed image cannot also choose by motion: the headline, which plays once,
-    carries its own rule instead."""
-    versions = {name: css, f"{name}-still": css + STILL} if css and still else {name: css}
+    to people who ask their system for less motion."""
+    versions = {name: css, f"{name}-still": css + STILL} if css else {name: css}
     for file, rules in versions.items():
         style = f"<style>{rules}</style>" if rules else ""
         (OUT / f"{file}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{style}{content}</svg>\n', encoding="utf-8")
 
 
-# ── Headline: the portfolio's justified block, each letter rolls in once ──────
+# ── Headline: the portfolio's justified block. It stays still on purpose: an
+# entrance leaves a hole at the top of the page while everything else is ready.
 def headline():
     W, GAP = 846, 20
-    lines, y, clips, index = [], 0, "", 0
-    for i, line in enumerate(["PRODUCT ENGINEER", "FULL-STACK & AI"]):
+    d, y = "", 0
+    for line in ["PRODUCT ENGINEER", "FULL-STACK & AI"]:
         glyphs, total = display.layout(line)
         # Trim the side bearings so the ink itself touches both edges.
         first, last = glyphs[0], glyphs[-1]
@@ -162,19 +159,11 @@ def headline():
         k = W / (total - left - right)
         cap = 0.7 * display.em * k
         base = y + cap
-        clips += f'<clipPath id="l{i}"><rect y="{y - 3:.1f}" width="{W}" height="{cap + 6:.1f}"/></clipPath>'
-        row = ""
-        for char, name, x in glyphs:
-            if char == " ":
-                continue
-            row += f'<path style="animation-delay:{index * 32}ms" d="{display.glyph(name, k * display.em, (x - left) * k, base)}"/>'
-            index += 1
-        lines.append(f'<g clip-path="url(#l{i})">{row}</g>')
+        d += "".join(display.glyph(name, k * display.em, (x - left) * k, base) for _, name, x in glyphs)
         y = base + GAP
     H = round(y - GAP + 2)
-    css = "path{animation:in .9s cubic-bezier(.16,1,.3,1) backwards}@keyframes in{from{transform:translateY(190px)}}@media (prefers-reduced-motion:reduce){path{animation:none}}"
     for theme, c in THEMES.items():
-        save(f"headline-{theme}", W, H, f'<defs>{clips}</defs><g fill="{c["ink"]}">{"".join(lines)}</g>', css, still=False)
+        save(f"headline-{theme}", W, H, f'<path fill="{c["ink"]}" d="{d}"/>')
 
 
 # ── Links ─────────────────────────────────────────────────────────────────────

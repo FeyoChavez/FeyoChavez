@@ -32,12 +32,6 @@ The code is private, but every product is live. Strap, RestGym and La Ventanilla
 
 Also live: [The Beatles, a digital legacy](https://zingy-monstera-47fa09.netlify.app), an animated tribute built with Next.js and GSAP.
 
-## Code you can read
-
-**[Orbit](https://github.com/FeyoChavez/orbit)** is an issue tracker inspired by Linear, where opening a pull request moves the issue by itself. I built it with AI agents, and the requirements, the prompts and every decision are in the repository.
-
-**[SecureWallet](https://github.com/FeyoChavez/SecureWallet)** stores payment methods with the card and account numbers encrypted, and asks for a separate PIN to reveal them. Next.js on the front, FastAPI on the back.
-
 ## What I build with
 
 <picture><source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="https://raw.githubusercontent.com/FeyoChavez/FeyoChavez/main/images/stack-narrow.svg" /><img src="https://raw.githubusercontent.com/FeyoChavez/FeyoChavez/main/images/stack.svg" width="100%" alt="React, Next.js, TypeScript, Tailwind CSS, GSAP, Python, FastAPI, Django, Node.js, Laravel, PostgreSQL, MySQL, MongoDB, Supabase, Prisma, OpenAI, Claude, LangChain, LangGraph, n8n, AWS, Azure, Vercel, Power Automate, Copilot Studio" /></picture>
