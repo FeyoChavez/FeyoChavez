@@ -40,4 +40,4 @@ Also live: [The Beatles, a digital legacy](https://zingy-monstera-47fa09.netlify
 
 ## What I build with
 
-<picture><source media="(max-width: 560px)" srcset="https://raw.githubusercontent.com/FeyoChavez/FeyoChavez/main/images/stack-narrow.svg" /><img src="https://raw.githubusercontent.com/FeyoChavez/FeyoChavez/main/images/stack.svg" width="100%" alt="React, Next.js, TypeScript, Tailwind CSS, GSAP, Python, FastAPI, Django, Node.js, Laravel, PostgreSQL, MySQL, MongoDB, Supabase, Prisma, OpenAI, Claude, LangChain, LangGraph, n8n, AWS, Azure, Vercel, Power Automate, Copilot Studio" /></picture>
+<picture><source media="(max-width: 560px), (min-width: 768px) and (max-width: 900px)" srcset="https://raw.githubusercontent.com/FeyoChavez/FeyoChavez/main/images/stack-narrow.svg" /><img src="https://raw.githubusercontent.com/FeyoChavez/FeyoChavez/main/images/stack.svg" width="100%" alt="React, Next.js, TypeScript, Tailwind CSS, GSAP, Python, FastAPI, Django, Node.js, Laravel, PostgreSQL, MySQL, MongoDB, Supabase, Prisma, OpenAI, Claude, LangChain, LangGraph, n8n, AWS, Azure, Vercel, Power Automate, Copilot Studio" /></picture>
