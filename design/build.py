@@ -24,8 +24,8 @@ OUT.mkdir(exist_ok=True)
 
 INK, PAPER = "#171717", "#f5f5f4"
 THEMES = {
-    "light": {"ink": INK, "on": PAPER, "line": "#d6d3d1", "tile": "#fafaf9"},
-    "dark": {"ink": PAPER, "on": INK, "line": "#3a3a3d", "tile": "#161b22"},
+    "light": {"ink": INK, "on": PAPER},
+    "dark": {"ink": PAPER, "on": INK},
 }
 STILL = "*{animation:none!important}"
 
@@ -135,10 +135,14 @@ def icon(name, x, y, size, fill):
     return f'<path fill="{fill}" transform="translate({x:g} {y:g}) scale({size / 24:.4g})" d="{icons[name]}"/>'
 
 
-def save(name, w, h, content, css=""):
+def save(name, w, h, content, css="", still=True):
     """Writes the SVG. Animated ones get a "-still" twin, which the README serves
-    to people who ask their system for less motion."""
-    versions = {name: css, f"{name}-still": css + STILL} if css else {name: ""}
+    to people who ask their system for less motion.
+
+    GitHub rewrites every <source> condition that mentions the color scheme, so a
+    themed image cannot also choose by motion: the headline, which plays once,
+    carries its own rule instead."""
+    versions = {name: css, f"{name}-still": css + STILL} if css and still else {name: css}
     for file, rules in versions.items():
         style = f"<style>{rules}</style>" if rules else ""
         (OUT / f"{file}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{style}{content}</svg>\n', encoding="utf-8")
@@ -168,17 +172,17 @@ def headline():
         lines.append(f'<g clip-path="url(#l{i})">{row}</g>')
         y = base + GAP
     H = round(y - GAP + 2)
-    css = "path{animation:in .9s cubic-bezier(.16,1,.3,1) backwards}@keyframes in{from{transform:translateY(190px)}}"
+    css = "path{animation:in .9s cubic-bezier(.16,1,.3,1) backwards}@keyframes in{from{transform:translateY(190px)}}@media (prefers-reduced-motion:reduce){path{animation:none}}"
     for theme, c in THEMES.items():
-        save(f"headline-{theme}", W, H, f'<defs>{clips}</defs><g fill="{c["ink"]}">{"".join(lines)}</g>', css)
+        save(f"headline-{theme}", W, H, f'<defs>{clips}</defs><g fill="{c["ink"]}">{"".join(lines)}</g>', css, still=False)
 
 
 # ── Links ─────────────────────────────────────────────────────────────────────
 def links():
     for name in ["Portfolio", "LinkedIn", "Email"]:
-        w = round(body.width(name, 16) + 58)
+        w = round(body.width(name, 15) + 47)
         for theme, c in THEMES.items():
-            save(f"link-{name.lower()}-{theme}", w, 48, f'<rect width="{w}" height="44" fill="{c["ink"]}"/>{icon(name, 15, 13, 18, c["on"])}{text(name, 16, 42, 27.5, c["on"])}')
+            save(f"link-{name.lower()}-{theme}", w, 48, f'<rect width="{w}" height="44" fill="{c["ink"]}"/>{icon(name, 11, 13, 18, c["on"])}{text(name, 15, 35, 27, c["on"])}')
 
 
 # ── Products: each strip plays the one moment the product exists for ─────────
@@ -291,7 +295,7 @@ def leo():
     strip("leo-parfumss", ["LEO", "PARFUMSS"], ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"], "#0c0a09", paper, "#8a837c", scene, css, 3.8)
 
 
-# ── Stack: five per row on a desktop, one kind of tool per row ────────────────
+# ── Stack: one image, five per row on a desktop and two on a phone ───────────
 STACK = [
     ["React", "Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
     ["Python", "FastAPI", "Django", "Node.js", "Laravel"],
@@ -301,14 +305,18 @@ STACK = [
 ]
 
 
-def slug(name):
-    return name.lower().replace(".", "").replace(" ", "-")
-
-
 def stack():
-    for name in sum(STACK, []):
-        for theme, c in THEMES.items():
-            save(f"tool-{slug(name)}-{theme}", 165, 56, f'<rect x=".5" y=".5" width="164" height="51" fill="{c["tile"]}" stroke="{c["line"]}"/>{icon(name, 13, 15, 22, c["ink"])}{text(name, 15, 45, 31.5, c["ink"])}')
+    names, gap, h = sum(STACK, []), 6, 50
+    for suffix, width, columns, size, inset in [("", 846, 5, 15, 43), ("-narrow", 308, 2, 14, 39)]:
+        w = (width - gap * (columns - 1)) / columns
+        rows = -(-len(names) // columns)
+        # Same colors on both themes: GitHub cannot choose by width and theme at once.
+        tiles = ""
+        for i, name in enumerate(names):
+            x, y = i % columns * (w + gap), i // columns * (h + gap)
+            tiles += f'<rect x="{x + .5:g}" y="{y + .5}" width="{w - 1:g}" height="{h - 1}" fill="{INK}" stroke="#3a3a3d"/>'
+            tiles += icon(name, x + inset - 31, y + 14, 22, PAPER) + text(name, size, x + inset, y + 30.5, PAPER)
+        save(f"stack{suffix}", width, rows * (h + gap) - gap, tiles)
 
 
 headline()
