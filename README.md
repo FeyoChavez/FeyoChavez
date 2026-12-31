@@ -30,6 +30,10 @@ The code is private, but every product is live. Strap, RestGym and La Ventanilla
 
 **[Leo Parfumss](https://leo-parfumss.vercel.app)** sells perfume by the bottle or the decant. Customers search by name, brand or scent note, and send the finished order to the seller on WhatsApp.
 
+<a href="https://casa-palmar.vercel.app"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/FeyoChavez/FeyoChavez/main/images/casa-palmar-still.svg" /><img src="https://raw.githubusercontent.com/FeyoChavez/FeyoChavez/main/images/casa-palmar.svg" width="100%" alt="Casa Palmar. A floor plan rises into a 3D model and its rooms light up one by one. Built with HTML, CSS, JavaScript and WebGL." /></picture></a>
+
+**[Casa Palmar](https://casa-palmar.vercel.app)** is a sample page for selling a single house, in English and Spanish. The floor plan rises into a 3D model you can turn, and tapping a room lights it and shows its photo. The house is invented.
+
 Also live: [The Beatles, a digital legacy](https://zingy-monstera-47fa09.netlify.app), an animated tribute built with Next.js and GSAP.
 
 ## What I build with

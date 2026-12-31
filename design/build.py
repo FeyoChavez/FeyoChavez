@@ -1,5 +1,7 @@
 """Draws every image of the profile README as a self-contained SVG.
 
+The only exception is casa-palmar: its own project draws it from the 3D model.
+
 GitHub shows README images without scripts or external files, so all the text is
 converted to outlines and all the motion is CSS inside each SVG. Every drawing
 rests on its finished state, so the still versions show the whole story.
